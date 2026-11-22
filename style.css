@@ -1,0 +1,79 @@
+/* Load the pixel-style font used throughout the website. */
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
+
+/* Shared defaults keep page text and controls consistent. */
+body {
+    margin: 0;
+    font-family: "Press Start 2P", cursive;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+.tree-page {
+    min-height: 90vh;
+    background: #102719 url("image/Tree 1.png") center / cover no-repeat fixed; 
+}
+
+.page {
+    /* Center the homepage content in the viewport. */
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.play-button {
+    display: block;
+    cursor: pointer;
+    line-height: 0;
+}
+
+.play-button img {
+    /* Keep the logo responsive and animate its hover state. */
+    display: block;
+    width: min(80vw, 600px);
+    height: auto;
+    transition: transform 150ms ease;
+}
+
+.play-button:hover img {
+    transform: scale(1.03);
+}
+
+.play-button:focus-visible {
+    outline: 3px solid #163f78;
+    outline-offset: 6px;
+    border-radius: 50%;
+}
+
+.fact-page {
+    /* Center the daily-fact card on a full-height page. */
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    box-sizing: border-box;
+    background: #102719;
+    font-family: inherit;
+}
+
+.fact-box {
+    width: min(100%, 560px);
+    padding: 32px;
+    border: 3px solid #238b45;
+    border-radius: 16px;
+    background: #fff;
+    color: #163f28;
+    text-align: center;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
+}
+
+.fact-box h1 {
+    margin: 0;
+    font-size: clamp(1.5rem, 5vw, 2.25rem);
+}

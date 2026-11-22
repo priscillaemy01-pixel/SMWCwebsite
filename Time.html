@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <!-- Link to Bootstrap -->
+         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+         <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+        <!-- Link to Your Custom Stylesheet -->
+         <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- These styles center the live clock and scale it for smaller screens. -->
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            background: #ffffff;
+            color: #000000;
+            font-family: "Press Start 2P", cursive;
+            text-align: center;
+        }
+
+        main {
+            padding: 2rem;
+        }
+
+        #current-time {
+            display: block;
+            margin-top: 0.5rem;
+            font-size: clamp(2rem, 8vw, 4rem);
+            font-weight: 700;
+        }
+    </style>
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <!-- script.js fills these time elements and refreshes them every second. -->
+    <main>
+        <a href="Tree.html">Back to Tree</a>
+        <h1>Current date and time</h1>
+        <time id="current-date"></time>
+        <time id="current-time"></time>
+    </main>
+</body>
+</html>
