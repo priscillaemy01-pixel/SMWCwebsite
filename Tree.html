@@ -8,20 +8,29 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Tree</title>
         <link rel="stylesheet" href="style.css">
+        <script defer src="script.js"></script>
     </head>
     <body>
         <!-- The tree page is the main visual page and hosts the color control. -->
         <main class="tree-image-page">
+            <h1 class="visually-hidden">SMWC campus pages</h1>
             <!-- Page links styled as Bootstrap buttons. -->
             <nav class="d-flex flex-wrap justify-content-center gap-2 mb-3" aria-label="Campus pages">
-                <a class="btn btn-success" href="Fact.html">Fact of the Day</a>
-                <a class="btn btn-success" href="Time.html">Time</a>
-                <a class="btn btn-success" href="Survay.html">Survey</a>
+                <a class="btn btn-success tree-nav-button" id="fact-nav-button" href="Fact.html">Fact of the Day</a>
+                <a class="btn btn-success tree-nav-button" id="time-nav-button" href="Time.html">Time</a>
+                <a class="btn btn-success tree-nav-button" id="survey-nav-button" href="Survey.html">Survey</a>
+                <a class="btn btn-success tree-nav-button" id="map-nav-button" href="https://www.smwc.edu/wp-content/uploads/2023/06/CAMPUS-MAP-2023-1024x771.jpg" target="_blank" rel="noopener noreferrer">Campus Map</a>
+                <a class="btn btn-success tree-nav-button" id="news-nav-button" href="https://www.smwc.edu/about/in-the-news-26-27/" target="_blank" rel="noopener noreferrer">News</a>
             </nav>
-            <img class="tree-image" src="image/Tree 1.png" alt="Pixel art tree">
-            <button type="button">Color change</button> <!-- Button for changing the tree's color -->
+            <img class="tree-image" src="image/Tree 1.png" alt="Green pixel art tree">
+            <a class="pony-link" href="https://smwcathletics.com/" aria-label="Visit SMWC Athletics">
+                <img class="pony-image" src="image/pony.png" alt="Pony mascot">
+            </a>
+            <button id="tree-color-button" type="button" aria-label="Change tree color">
+                <img src="image/leaf.jpg" alt="">
+            </button>
+            <!-- Announce the selected tree color to screen-reader users. -->
+            <p id="tree-color-status" class="visually-hidden" role="status" aria-live="polite"></p>
         </main>
-
-        </footer>
     </body>
 </html>
