@@ -8,21 +8,29 @@
          <link rel="stylesheet" href="style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Hours and Current Time | Saint Mary-of-the-Woods College</title>
     <!-- These styles center the live clock and scale it for smaller screens. -->
     <style>
         body {
             min-height: 100vh;
             margin: 0;
             display: grid;
-            place-items: center;
-            background: #ffffff;
+            place-items: start center;
+            background: skyblue;
             color: #000000;
             font-family: "Press Start 2P", cursive;
             text-align: center;
         }
 
         main {
-            padding: 2rem;
+            width: min(1100px, 100%);
+            padding: clamp(1rem, 4vw, 2rem);
+            box-sizing: border-box;
+        }
+
+        .time-heading h1 {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            line-height: 1.4;
         }
 
         #current-time {
@@ -31,16 +39,119 @@
             font-size: clamp(2rem, 8vw, 4rem);
             font-weight: 700;
         }
+
+        .venue-schedules {
+            /* Let cards add columns when space permits and shrink on narrow screens. */
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+            text-align: left;
+        }
+
+        .venue-card {
+            padding: 1.25rem;
+            border: 2px solid #163f78;
+            border-radius: 12px;
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .venue-card h2 {
+            margin: 0 0 0.75rem;
+            font-size: 1.15rem;
+        }
+
+        .venue-card h3 {
+            margin: 1rem 0 0.5rem;
+            font-size: 1rem;
+        }
+
+        .venue-card ul {
+            margin-bottom: 0;
+            padding-left: 1.25rem;
+        }
+
+        .venue-card li + li {
+            margin-top: 0.35rem;
+        }
+
+        .venue-status {
+            padding: 0.6rem;
+            border-radius: 6px;
+            font-weight: 700;
+        }
+
+        .venue-status[data-state="open"] {
+            background: #dff3e3;
+            color: #14532d;
+        }
+
+        .venue-status[data-state="closed"] {
+            background: #fde2e2;
+            color: #7f1d1d;
+        }
+
+        .venue-status[data-state="unavailable"] {
+            background: #eeeeee;
+            color: #333333;
+        }
+
     </style>
     <script defer src="script.js"></script>
 </head>
 <body>
     <!-- script.js fills these time elements and refreshes them every second. -->
     <main>
-        <a href="Tree.html">Back to Tree</a>
-        <h1>Current date and time</h1>
-        <time id="current-date"></time>
-        <time id="current-time"></time>
+        <header class="time-heading">
+            <a href="Tree.html">Back to Tree</a>
+            <h1>Current date and time</h1>
+            <time id="current-date"></time>
+            <time id="current-time"></time>
+        </header>
+
+        <section class="venue-schedules" aria-label="Campus schedules and current status">
+            <article class="venue-card">
+                <h2>Farm Store at White Violet Center</h2>
+                <p class="venue-status" id="farm-store-status" role="status" aria-live="polite">Checking status...</p>
+                <h3>Schedule</h3>
+                <ul>
+                    <li>Sunday: Closed</li>
+                    <li>Monday-Friday: 12 p.m.-5 p.m.</li>
+                    <li>Saturday: 10 a.m.-3 p.m.</li>
+                </ul>
+            </article>
+
+            <article class="venue-card">
+                <h2>Dining Hall</h2>
+                <p class="venue-status" id="dining-hall-status" role="status" aria-live="polite">Checking status...</p>
+                <h3>Monday-Friday</h3>
+                <ul>
+                    <li>Breakfast: 7 a.m.-9 a.m.</li>
+                    <li>Lunch: 11 a.m.-1 p.m.</li>
+                    <li>Dinner: 5 p.m.-7:30 p.m.</li>
+                </ul>
+                <h3>Saturday-Sunday</h3>
+                <ul>
+                    <li>Brunch: 11 a.m.-1 p.m.</li>
+                    <li>Dinner: 5 p.m.-7 p.m.</li>
+                </ul>
+            </article>
+
+            <article class="venue-card">
+                <h2>Gym</h2>
+                <p class="venue-status" id="gym-status" role="status" aria-live="polite">Checking status...</p>
+                <h3>Schedule (Eastern Time)</h3>
+                <ul>
+                    <li>Monday-Thursday: 8 a.m.-10 p.m.</li>
+                    <li>Friday: 8 a.m.-7 p.m.</li>
+                    <li>Saturday: 9 a.m.-12 p.m.</li>
+                    <li>Sunday: 6 p.m.-9 p.m.</li>
+                </ul>
+            </article>
+        </section>
     </main>
 </body>
 </html>
