@@ -11,6 +11,7 @@ SMWC Campus Companion is a small static website for Saint Mary-of-the-Woods Coll
 - Bootstrap 5.3.8, loaded from jsDelivr for buttons and layout utilities
 - Vanilla JavaScript for page interactions and time/status updates
 - Google Fonts for the pixel-style typeface
+- Open-Meteo Weather Forecast API for current campus-area conditions
 
 There is no build step or package installation.
 
@@ -20,9 +21,9 @@ There is no build step or package installation.
 - **Campus page:** Use the navigation buttons to open the fact, time, and survey pages, or visit the linked campus map and news. Select the leaf button to cycle through tree colors.
 - **Daily fact:** The fact page chooses a fact based on the current date.
 - **Survey:** Choose Yes or No and select Vote to see a confirmation. Responses are not saved or sent to a server.
-- **Time and schedules:** The time page displays the visitor's local date/time and calculates venue status using schedules stored in `script.js` and the America/Indiana/Indianapolis time zone.
+- **Time, weather, and schedules:** The time page displays the visitor's local date/time, fetches current campus-area weather from Open-Meteo, and calculates venue status using schedules stored in `script.js` and the America/Indiana/Indianapolis time zone. Weather data is refreshed every 15 minutes.
 
-The site currently makes no external API requests; the campus map, news, and athletics destinations are ordinary links.
+Open-Meteo weather data is attributed in the Time page under CC BY 4.0. The campus map, news, and athletics destinations are ordinary links, not API integrations.
 
 ## Run locally
 
@@ -54,7 +55,7 @@ The site also works by opening `index.html` directly, but a local server more cl
 
 ## Future improvements
 
-- Connect a trusted external API for current campus events, news, weather, or dining information.
+- Connect a trusted external API for current campus events, news, or dining information.
 - Add a backend if survey responses should be stored and shared.
 - Add automated accessibility checks and test all pages at phone, tablet, and desktop viewport sizes.
 - Move schedules and daily facts into an easy-to-maintain data source.

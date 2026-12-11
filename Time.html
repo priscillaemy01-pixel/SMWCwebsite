@@ -33,6 +33,30 @@
             line-height: 1.4;
         }
 
+        .weather-card {
+            max-width: 32rem;
+            margin: 1.5rem auto 0;
+            padding: 1.25rem;
+            border: 2px solid #163f78;
+            border-radius: 12px;
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+        }
+
+        .weather-card h2 {
+            margin: 0 0 0.75rem;
+            font-size: clamp(1rem, 3vw, 1.25rem);
+        }
+
+        .weather-card p {
+            margin-bottom: 0.75rem;
+            line-height: 1.5;
+        }
+
+        .weather-attribution {
+            font-size: 0.75rem;
+        }
+
         #current-time {
             display: block;
             margin-top: 0.5rem;
@@ -111,6 +135,14 @@
             <time id="current-date"></time>
             <time id="current-time"></time>
         </header>
+
+        <section class="weather-card" aria-labelledby="campus-weather-heading">
+            <h2 id="campus-weather-heading">Current campus weather</h2>
+            <p id="campus-weather" role="status" aria-live="polite">Loading current weather...</p>
+            <p class="weather-attribution">
+                Weather data from <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0).
+            </p>
+        </section>
 
         <section class="venue-schedules" aria-label="Campus schedules and current status">
             <article class="venue-card">

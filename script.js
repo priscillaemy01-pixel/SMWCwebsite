@@ -64,6 +64,88 @@ if (dateElement && timeElement) {
     setInterval(updateDateTime, 1000);
 }
 
+// Request current conditions for the campus area from Open-Meteo; no API key is required.
+const campusWeatherElement = document.getElementById("campus-weather");
+if (campusWeatherElement) {
+    const campusWeatherUrl = new URL("https://api.open-meteo.com/v1/forecast");
+    campusWeatherUrl.search = new URLSearchParams({
+        latitude: "39.509411",
+        longitude: "-87.459795",
+        current: "temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m",
+        temperature_unit: "fahrenheit",
+        wind_speed_unit: "mph",
+        timezone: "America/Indiana/Indianapolis"
+    }).toString();
+
+    const weatherDescriptions = {
+        0: "Clear sky",
+        1: "Mainly clear",
+        2: "Partly cloudy",
+        3: "Overcast",
+        45: "Fog",
+        48: "Rime fog",
+        51: "Light drizzle",
+        53: "Moderate drizzle",
+        55: "Dense drizzle",
+        56: "Light freezing drizzle",
+        57: "Dense freezing drizzle",
+        61: "Light rain",
+        63: "Moderate rain",
+        65: "Heavy rain",
+        66: "Light freezing rain",
+        67: "Heavy freezing rain",
+        71: "Light snow",
+        73: "Moderate snow",
+        75: "Heavy snow",
+        77: "Snow grains",
+        80: "Light rain showers",
+        81: "Moderate rain showers",
+        82: "Heavy rain showers",
+        85: "Light snow showers",
+        86: "Heavy snow showers",
+        95: "Thunderstorm",
+        96: "Thunderstorm with light hail",
+        99: "Thunderstorm with heavy hail"
+    };
+
+    async function updateCampusWeather() {
+        try {
+            const response = await fetch(campusWeatherUrl);
+            if (!response.ok) {
+                throw new Error(`Open-Meteo request failed with status ${response.status}.`);
+            }
+
+            const result = await response.json();
+            const current = result.current;
+            if (!current ||
+                !Number.isFinite(current.temperature_2m) ||
+                !Number.isFinite(current.apparent_temperature) ||
+                !Number.isFinite(current.relative_humidity_2m) ||
+                !Number.isFinite(current.wind_speed_10m) ||
+                !Number.isInteger(current.weather_code)) {
+                throw new Error("Open-Meteo returned incomplete current conditions.");
+            }
+
+            const description = weatherDescriptions[current.weather_code];
+            if (!description) {
+                throw new Error(`Open-Meteo returned unsupported weather code ${current.weather_code}.`);
+            }
+
+            campusWeatherElement.textContent =
+                `${description}. ${Math.round(current.temperature_2m)}°F, feels like ` +
+                `${Math.round(current.apparent_temperature)}°F. Humidity ` +
+                `${Math.round(current.relative_humidity_2m)}%, wind ` +
+                `${Math.round(current.wind_speed_10m)} mph.`;
+        } catch (error) {
+            console.error("Unable to load current campus weather.", error);
+            campusWeatherElement.textContent = "Current weather is unavailable. Try again later.";
+        }
+    }
+
+    updateCampusWeather();
+    setInterval(updateCampusWeather, 15 * 60_000);
+}
+
 // Campus opening hours are stored locally as minutes after midnight.
 const campusSchedules = [
     {
