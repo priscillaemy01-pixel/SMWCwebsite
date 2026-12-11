@@ -83,28 +83,28 @@ textarea {
 
 /* Adjust button X/Y offsets here; positive X moves right and positive Y moves down. */
 #fact-nav-button {
-    --button-x: 220px;
-    --button-y: -100px;
+    --button-x: 240px;
+    --button-y: -130px;
 }
 
 #time-nav-button {
-    --button-x: -170px;
-    --button-y: 106px;
+    --button-x: -140px;
+    --button-y: 86px;
 }
 
 #survey-nav-button {
-    --button-x: -230px;
+    --button-x: -200px;
     --button-y: -30px;
 }
 
 #map-nav-button {
-    --button-x: -70px;
-    --button-y: -15px;
+    --button-x: -170px;
+    --button-y: 45px;
 }
 
 #news-nav-button {
-    --button-x: 0px;
-    --button-y: 0px;
+    --button-x: -130px;
+    --button-y: -60px;
 }
 
 .tree-nav-button:focus-visible {
