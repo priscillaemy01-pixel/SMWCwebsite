@@ -46,6 +46,8 @@ The site also works by opening `index.html` directly, but a local server more cl
 
 ## Deploy with GitHub Pages
 
+Live site: [SMWC Campus Companion](https://priscillaemy01-pixel.github.io/SMWCwebsite/)
+
 1. Ensure the site files, including `index.html`, `style.css`, `script.js`, and the `image/` directory, are at the repository root.
 2. Commit and push the changes to the branch you plan to publish.
 3. In GitHub, open **Settings → Pages**.
