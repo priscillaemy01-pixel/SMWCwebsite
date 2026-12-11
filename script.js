@@ -1,3 +1,4 @@
+// Final project submission
 // Initialize each page feature only when its matching markup is present.
 const dateElement = document.getElementById("current-date");
 const timeElement = document.getElementById("current-time");

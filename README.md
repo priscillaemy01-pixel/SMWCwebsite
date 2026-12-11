@@ -59,3 +59,5 @@ The site also works by opening `index.html` directly, but a local server more cl
 - Add a backend if survey responses should be stored and shared.
 - Add automated accessibility checks and test all pages at phone, tablet, and desktop viewport sizes.
 - Move schedules and daily facts into an easy-to-maintain data source.
+<!-- Final project submission -->
+
